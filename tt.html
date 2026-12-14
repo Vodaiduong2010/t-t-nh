@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi cô bạn cùng bàn 3 năm cấp 3 💖</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #2b091c 0%, #11030b 100%);
+      font-family: 'Quicksand', sans-serif;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      user-select: none;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1;
+    }
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 92%;
+      max-width: 560px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 182, 193, 0.25);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(255, 45, 117, 0.25);
+    }
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 36px;
+      color: #ff85a2;
+      margin-bottom: 16px;
+      text-shadow: 0 0 15px rgba(255, 133, 162, 0.6);
+    }
+    .letter-box {
+      min-height: 210px;
+      max-height: 55vh;
+      overflow-y: auto;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #ffe5ec;
+      text-align: left;
+      margin-bottom: 22px;
+      padding: 16px 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 16px;
+      border-left: 3px solid #ff4d6d;
+    }
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      background: #ff85a2;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .btn-group {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-top: 8px;
+      position: relative;
+      min-height: 55px;
+    }
+    button {
+      padding: 13px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    #yesBtn {
+      background: linear-gradient(45deg, #ff4d6d, #ff758f);
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 77, 109, 0.6);
+    }
+    #noBtn {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffd6e0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      z-index: 20;
+    }
+    .success-view { display: none; }
+    .success-view h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 40px;
+      color: #ff758f;
+      margin-bottom: 14px;
+    }
+    .success-view p { font-size: 17px; line-height: 1.7; color: #fff0f3; }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas"></canvas>
+  <div class="container">
+    <div id="askView">
+      <h1>Gửi cô bạn cùng bàn của tớ ✨</h1>
+      <div class="letter-box" id="letterBox">
+        <span id="typedText"></span><span class="cursor" id="cursor"></span>
+      </div>
+      <div class="btn-group" id="btnGroup">
+        <button id="yesBtn">Tớ đồng ý 💖</button>
+        <button id="noBtn">Để tớ suy nghĩ...</button>
+      </div>
+    </div>
+    <div class="success-view" id="successView">
+      <h2>Cảm ơn cậu đã đồng ý! 🥰</h2>
+      <p>Vậy là từ hôm nay, cậu chính thức "chuyển hộ khẩu" từ bạn cùng bàn sang làm người yêu của tớ rồi nhé!<br><br>Hẹn cậu một buổi tối gần nhất để tụi mình cùng đi dạo và ôn lại chuyện 3 năm qua nha ❤️</p>
+    </div>
+  </div>
+
+  <script>
+    const confessionText = "Ba năm cấp 3 trôi qua nhanh thật cậu nhỉ. May mắn lớn nhất của tớ suốt quãng thời gian thanh xuân này có lẽ là được xếp ngồi cạnh cậu.\n\nTừ những lần mượn cây bút, chia nhau tờ giấy nháp, những buổi kiểm tra căng thẳng đến những lúc lén nói chuyện riêng trong giờ... tất cả đã trở thành thói quen mà tớ chẳng muốn mất đi chút nào. Càng ngồi cạnh cậu lâu, tớ càng nhận ra mình thích nụ cười của cậu, thích cả những lúc cậu cau mày giải bài tập hay vô tư kể chuyện trên trời dưới biển.\n\nSắp tới tụi mình sẽ bước sang một chặng đường mới, không còn ngồi chung một chiếc bàn nữa. Trước khi thời cấp 3 khép lại, tớ không muốn giữ điều này làm bí mật nữa: Tớ thích cậu! Cho tớ cơ hội được đồng hành cùng cậu không chỉ với tư cách bạn cùng bàn, mà là người yêu cậu nhé?";
+    const typedEl = document.getElementById("typedText");
+    const letterBox = document.getElementById("letterBox");
+    const btnGroup = document.getElementById("btnGroup");
+    const cursorEl = document.getElementById("cursor");
+    let charIndex = 0;
+
+    function typeWriter() {
+      if (charIndex < confessionText.length) {
+        const ch = confessionText.charAt(charIndex);
+        typedEl.innerHTML += ch === "\n" ? "<br>" : ch;
+        letterBox.scrollTop = letterBox.scrollHeight;
+        charIndex++;
+        setTimeout(typeWriter, 38);
+      } else {
+        cursorEl.style.display = "none";
+        btnGroup.style.display = "flex";
+      }
+    }
+    setTimeout(typeWriter, 600);
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    let yesScale = 1;
+    const funnyTexts = ["Bạn cùng bàn không được từ chối 🥺", "Suy nghĩ lại đi cậu ơi!", "Nút bên kia đẹp hơn nè 👉", "Hông cho bấm nút này đâu 😝", "Đồng ý đi mà 💖"];
+
+    function dodgeButton() {
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+      noBtn.style.position = "fixed";
+      noBtn.style.left = Math.max(15, Math.random() * maxX) + "px";
+      noBtn.style.top = Math.max(15, Math.random() * maxY) + "px";
+      noBtn.innerText = funnyTexts[Math.floor(Math.random() * funnyTexts.length)];
+      yesScale = Math.min(1.45, yesScale + 0.08);
+      yesBtn.style.transform = `scale(${yesScale})`;
+    }
+    noBtn.addEventListener("mouseover", dodgeButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); dodgeButton(); });
+
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let W, H;
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const heartParticles = [];
+    for (let i = 0; i < 320; i++) {
+      const t = (Math.PI * 2 * i) / 320;
+      heartParticles.push({
+        baseX: 16 * Math.pow(Math.sin(t), 3),
+        baseY: -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)),
+        z: (Math.random() - 0.5) * 6,
+        size: Math.random() * 2.2 + 1,
+        color: `hsl(${335 + Math.random() * 25}, 100%, ${65 + Math.random() * 20}%)`
+      });
+    }
+
+    const floatingHearts = Array.from({ length: 35 }, () => ({
+      x: Math.random() * W, y: Math.random() * H, size: Math.random() * 13 + 8,
+      speedY: Math.random() * 1 + 0.4, opacity: Math.random() * 0.5 + 0.2
+    }));
+
+    let fireworks = [];
+    function spawnFirework(cx, cy) {
+      for (let i = 0; i < 65; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        fireworks.push({
+          x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          alpha: 1, color: `hsl(${320 + Math.random() * 50}, 100%, 70%)`
+        });
+      }
+    }
+
+    yesBtn.addEventListener("click", () => {
+      noBtn.style.display = "none";
+      document.getElementById("askView").style.display = "none";
+      document.getElementById("successView").style.display = "block";
+      spawnFirework(W * 0.5, H * 0.4);
+      setTimeout(() => spawnFirework(W * 0.3, H * 0.35), 350);
+      setTimeout(() => spawnFirework(W * 0.7, H * 0.35), 700);
+      setInterval(() => spawnFirework(Math.random() * W * 0.8 + W * 0.1, Math.random() * H * 0.5 + H * 0.1), 1300);
+    });
+
+    let angleY = 0;
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      floatingHearts.forEach(h => {
+        h.y -= h.speedY;
+        if (h.y < -20) { h.y = H + 20; h.x = Math.random() * W; }
+        ctx.font = `${h.size}px Arial`;
+        ctx.fillStyle = `rgba(255, 117, 143, ${h.opacity})`;
+        ctx.fillText("♥", h.x, h.y);
+      });
+      angleY += 0.015;
+      const scale = Math.min(W, H) * 0.022 * (1 + Math.sin(Date.now() * 0.005) * 0.06);
+      heartParticles.forEach(p => {
+        const screenX = W / 2 + (p.baseX * Math.cos(angleY) - p.z * Math.sin(angleY)) * scale;
+        const screenY = H / 2 + p.baseY * scale;
+        ctx.beginPath(); ctx.arc(screenX, screenY, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = p.color; ctx.fill();
+      });
+      fireworks.forEach((f, idx) => {
+        f.x += f.vx; f.y += f.vy; f.vy += 0.06; f.alpha -= 0.015;
+        if (f.alpha <= 0) { fireworks.splice(idx, 1); return; }
+        ctx.globalAlpha = f.alpha; ctx.fillStyle = f.color;
+        ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
